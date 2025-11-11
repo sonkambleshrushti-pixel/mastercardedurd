@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Add button styles to ensure consistency */
+        .module-card button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: background-color 0.3s;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Master Card Dashboard - Welcome, Anjesh Suryawanshi</h1>
+    </header>
+    
+    <div class="container">
+        <!-- Digital Card Mock-up -->
+        <div class="smart-card">
+            <div class="card-header">
+                <h3>JSPM's JSCOE</h3>
+                <div class="chip"></div>
+            </div>
+            <div class="card-details">
+                <p>Digital Student Master Card</p>
+                <h3>**** **** **** 4785</h3>
+                <p>ANJESH SURYAWANSHI</p>
+            </div>
+            <div class="card-footer">
+                <span>Validity: 08/2026</span>
+                <span>RFID/NFC Ready</span>
+            </div>
+        </div>
+
+        <h2 style="text-align: center; color: #007bff; margin-top: 40px;">Integrated Campus Modules</h2>
+        <hr>
+
+        <div class="dashboard-grid">
+            <!-- Payment Module -->
+            <div class="module-card">
+                <h4>💳 Payment Module</h4>
+                <!-- Removed bold formatting (**...**) around the balance display -->
+                <p>Current Balance: ₹ <span id="current-balance">580.50</span></p>
+                <p>Use this card at the Canteen, Print Shop, and Library Kiosks for secure cashless transactions.</p>
+                
+                <!-- NEW DEMO PAYMENT INTEGRATION -->
+                <div style="margin-top: 20px; padding-top: 15px; border-top: 1px dashed #ccc;">
+                    <h5 style="color: #28a745; margin-bottom: 10px;">Simulate Kiosk Payment</h5>
+                    <input type="number" id="payment-amount" placeholder="Enter amount to pay (e.g., 45.00)" min="1" step="0.01" style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box; margin-bottom: 5px;">
+                    <button id="make-payment" style="background-color: #28a745; color: white;">Make Demo Payment</button>
+                    <div id="payment-message" style="margin-top: 10px; font-weight: bold; min-height: 20px;"></div>
+                </div>
+                
+                <button id="show-transactions" style="background-color: #ffc107; color: #333; margin-top: 15px;">Show All History</button>
+            </div>
+
+            <!-- Library Module -->
+            <div class="module-card">
+                <h4>📚 Library Module</h4>
+                <p>Books Issued: **2**</p>
+                <p>Due Date (Data Structures): **2025-11-25**</p>
+                <p>Automated book issue/return and real-time record updates.</p>
+                <button style="background-color: #17a2b8;">View Issued Books</button>
+            </div>
+
+            <!-- Attendance Module -->
+            <div class="module-card">
+                <h4>⏱️ Attendance Module</h4>
+                <p>Overall Attendance: **85%**</p>
+                <p>Last Tap: **Lab 305** (11/11/2025 - 10:00 AM)</p>
+                <p>Tracks attendance via card tapping in classrooms or labs.</p>
+                <!-- Added ID for JavaScript access -->
+                <button id="show-attendance" style="background-color: #6f42c1;">Show All History</button>
+            </div>
+
+            <!-- Access Control Module -->
+            <div class="module-card">
+                <h4>🚪 Access Control Module</h4>
+                <p>Your Access Level: **Student & Lab Access**</p>
+                <p>Card allows secure entry into hostels, labs, or restricted areas.</p>
+                <button style="background-color: #fd7e14;">View Access Log</button>
+            </div>
+        </div>
+
+        <!-- TRANSACTION HISTORY SECTION (Initially Hidden) -->
+        <div id="transaction-history" class="history-section">
+            <h4>💰 Recent Transaction History</h4>
+            <table class="history-table">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Description</th>
+                        <th>Amount (₹)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>2025-11-10</td><td>13:15</td><td>Canteen Purchase (Lunch)</td><td style="color: red;">-45.00</td></tr>
+                    <tr><td>2025-11-09</td><td>10:05</td><td>Print Shop (10 Copies)</td><td style="color: red;">-20.00</td></tr>
+                    <tr><td>2025-11-08</td><td>18:30</td><td>Bus Pass Weekly Recharge (Admin Kiosk)</td><td style="color: red;">-150.00</td></tr>
+                    <tr><td>2025-11-07</td><td>14:40</td><td>Canteen Purchase (Snack)</td><td style="color: red;">-15.50</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- ATTENDANCE HISTORY SECTION (Initially Hidden) -->
+        <div id="attendance-history" class="history-section">
+            <h4>📅 Recent Attendance History (Last 5 Taps)</h4>
+            <table class="history-table">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Location/Subject</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>2025-11-11</td><td>10:00</td><td>Lab 305 (Programming)</td><td>Present</td></tr>
+                    <tr><td>2025-11-11</td><td>09:00</td><td>Classroom 101 (Physics)</td><td>Present</td></tr>
+                    <tr><td>2025-11-10</td><td>14:00</td><td>Classroom 103 (Maths)</td><td>Present</td></tr>
+                    <tr><td>2025-11-10</td><td>11:00</td><td>Library Access</td><td>Entered</td></tr>
+                    <tr><td>2025-11-10</td><td>09:00</td><td>Classroom 101 (Physics)</td><td>Present</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="kiosk-note">
+            <h3>Kiosk Payment Integration Note</h3>
+            <p>The Master Card utilizes **RFID/NFC technology** for access, authentication, and cashless transactions. In a real-world scenario, the payment module is integrated with campus **Kiosks** (like in the Canteen or Library) via payment gateways, where the student **taps the card** to deduct the payment.</p>
+        </div>
+
+    </div>
+
+    <!-- JavaScript for Button Functionality -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // --- History Toggle Logic ---
+            const transactionDiv = document.getElementById('transaction-history');
+            const attendanceDiv = document.getElementById('attendance-history');
+            const showTransactionsButton = document.getElementById('show-transactions');
+            const showAttendanceButton = document.getElementById('show-attendance');
+            
+            const originalText = 'Show All History';
+            const hideText = 'Hide All History';
+
+            function toggleAllHistory() {
+                // Determine if history is currently hidden based on the transaction panel's display style
+                const isHidden = transactionDiv.style.display === 'none' || transactionDiv.style.display === '';
+
+                if (isHidden) {
+                    // Show both sections
+                    transactionDiv.style.display = 'block';
+                    attendanceDiv.style.display = 'block';
+                    
+                    // Update both button texts
+                    showTransactionsButton.textContent = hideText;
+                    showAttendanceButton.textContent = hideText;
+                } else {
+                    // Hide both sections
+                    transactionDiv.style.display = 'none';
+                    attendanceDiv.style.display = 'none';
+
+                    // Update both button texts back to original
+                    showTransactionsButton.textContent = originalText;
+                    showAttendanceButton.textContent = originalText;
+                }
+            }
+
+            // Attach the same function to both buttons
+            showTransactionsButton.addEventListener('click', toggleAllHistory);
+            showAttendanceButton.addEventListener('click', toggleAllHistory);
+
+            // --- Payment Demo Logic ---
+            let currentBalance = 580.50; // Initial balance as a number
+            const balanceSpan = document.getElementById('current-balance');
+            const paymentAmountInput = document.getElementById('payment-amount');
+            const makePaymentButton = document.getElementById('make-payment');
+            const paymentMessageDiv = document.getElementById('payment-message');
+            const transactionBody = document.querySelector('#transaction-history tbody');
+
+            function updateBalanceDisplay() {
+                balanceSpan.textContent = currentBalance.toFixed(2);
+            }
+
+            function addTransactionToTable(amount) {
+                const now = new Date();
+                const date = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+                const time = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+                const description = "Demo Purchase (Simulated Kiosk Tap)";
+
+                // Insert the new transaction row at the top (index 0)
+                const newRow = transactionBody.insertRow(0); 
+                
+                newRow.innerHTML = `
+                    <td>${date}</td>
+                    <td>${time}</td>
+                    <td>${description}</td>
+                    <td style="color: red;">-${amount.toFixed(2)}</td>
+                `;
+                
+                // Automatically show history if a new payment is made and it's currently hidden
+                if (transactionDiv.style.display === 'none' || transactionDiv.style.display === '') {
+                    toggleAllHistory();
+                }
+            }
+
+            function displayMessage(message, isError = false) {
+                paymentMessageDiv.textContent = message;
+                paymentMessageDiv.style.color = isError ? 'red' : 'green';
+                // Clear message after 5 seconds
+                setTimeout(() => {
+                    paymentMessageDiv.textContent = '';
+                }, 5000);
+            }
+
+            function makeDemoPayment() {
+                const amountStr = paymentAmountInput.value;
+                const amount = parseFloat(amountStr);
+
+                if (isNaN(amount) || amount <= 0) {
+                    displayMessage("Please enter a valid positive amount.", true);
+                    return;
+                }
+                
+                // Format the amount to two decimal places for comparison
+                const amountFormatted = parseFloat(amount.toFixed(2));
+
+                if (amountFormatted > currentBalance) {
+                    displayMessage(`Payment failed: Insufficient balance. Need ₹${amountFormatted.toFixed(2)}, available ₹${currentBalance.toFixed(2)}.`, true);
+                    return;
+                }
+
+                // Success logic
+                currentBalance -= amountFormatted;
+                currentBalance = parseFloat(currentBalance.toFixed(2)); // Re-fix floating point issues
+                
+                updateBalanceDisplay();
+                addTransactionToTable(amountFormatted);
+                displayMessage(`Transaction successful! ₹${amountFormatted.toFixed(2)} deducted.`, false);
+                paymentAmountInput.value = ''; // Clear input
+            }
+
+            // Initialize display and attach event listener
+            updateBalanceDisplay();
+            makePaymentButton.addEventListener('click', makeDemoPayment);
+        });
+    </script>
+</body>
+</html>
